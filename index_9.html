@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can Fènix — Cuina Casolana</title>
+<meta name="description" content="Restaurant Fènix — tapes i cuina casolana amb alma familiar a les comarques de Girona. Amanides, arrossos, carn i peix a la brasa, i postres casolans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<!-- Icon libraries: Lucide (UI icons) + Simple Icons (brand marks like WhatsApp) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons-font@latest/font/simple-icons.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          darkBg: 'var(--dark-bg)',
+          lightBg: 'var(--light-bg)',
+          inkDark: 'var(--ink-dark)',
+          inkLight: 'var(--ink-light)',
+          gold: 'var(--gold)',
+          goldStrong: 'var(--gold-strong)',
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'ui-serif', 'Georgia', 'serif'],
+          body: ['"Work Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+    /* Framer-style exaggerated scroll reveals (variantes sobre .reveal) */
+  /* Framer-style exaggerated scroll reveals (variantes sobre .reveal) */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(140px) scale(0.94);
+    transition: opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1), transform 1400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .reveal-up.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+  .reveal-blur-up {
+    opacity: 0;
+    transform: translateY(180px) scale(0.8) rotate(-2deg);
+    filter: blur(32px);
+    transition: opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1), transform 1600ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 1300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal-blur-up.is-visible { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-160px) rotate(-3deg);
+    transition: opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1), transform 1400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .reveal-left.is-visible { opacity: 1; transform: translateX(0) rotate(0deg); }
+
+  .reveal-scale-img {
+    opacity: 0;
+    transform: scale(1.7);
+    filter: blur(36px) saturate(0.5) brightness(1.3);
+    transition: opacity 1300ms cubic-bezier(0.16, 1, 0.3, 1), transform 1800ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal-scale-img.is-visible { opacity: 1; transform: scale(1); filter: blur(0) saturate(1) brightness(1); }
+
+
+  :root {
+    --dark-bg: #17130F;
+    --dark-card: #221B14;
+    --dark-card-2: #2A2118;
+    --light-bg: #f7f4f0;
+    --card-light: #FFFFFF;
+    --ink-dark: #221C16;
+    --ink-light: #F5EFE4;
+    --muted-onlight: #746856;
+    --muted-ondark: #B7AA97;
+    --gold: #f9ab1b;
+    --gold-strong: #DCB876;
+    --gold-ink: #1E1305;
+    --line-onlight: rgba(34, 28, 22, 0.14);
+    --line-onlight-strong: rgba(34, 28, 22, 0.26);
+    --line-ondark: rgba(245, 239, 228, 0.14);
+    --line-ondark-strong: rgba(245, 239, 228, 0.26);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--light-bg);
+    color: var(--ink-dark);
+    font-family: 'Work Sans', ui-sans-serif, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-display { font-family: 'Fraunces', ui-serif, serif !important; }
+  .font-mono { font-family: 'Space Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  h1, h2, h3 { text-wrap: balance; }
+
+  ::selection { background: var(--gold); color: var(--gold-ink); }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .btn { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms ease, background 160ms ease; }
+  .btn:active { transform: scale(0.97); }
+
+  .header-bg {
+    background: transparent;
+    backdrop-filter: none;
+    transition: background 300ms ease, backdrop-filter 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+    border-bottom: 1px solid transparent;
+  }
+  .header-bg.scrolled {
+    background: color-mix(in srgb, var(--dark-bg) 92%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--line-ondark);
+    box-shadow: 0 8px 24px -16px rgba(0,0,0,0.6);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+        .reveal-up, .reveal-blur-up, .reveal-left, .reveal-scale-img {
+      transition: opacity 300ms ease;
+      transform: none;
+      filter: none;
+    }
+    html { scroll-behavior: auto; }
+    .reveal { transition: opacity 300ms ease; transform: none; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+    
+  }
+
+  .flame-flicker { animation: flicker 3.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes flicker {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.04, 0.98) rotate(-1.5deg); }
+    50% { transform: scale(0.97, 1.03) rotate(1deg); }
+    75% { transform: scale(1.02, 0.99) rotate(-0.5deg); }
+  }
+
+
+  .menu-row { display: flex; align-items: baseline; gap: 0.75rem; }
+  .menu-row .leader { flex: 1 1 auto; border-bottom: 1px dotted var(--line-onlight-strong); transform: translateY(-0.3em); min-width: 1.5rem; }
+  .menu-row.on-dark .leader { border-bottom-color: var(--line-ondark-strong); }
+
+  .hero-img { clip-path: inset(0 0 0 0); }
+
+  .whatsapp-fab { box-shadow: 0 10px 30px -8px rgba(0,0,0,0.55); }
+  .whatsapp-ring { animation: ring 2.8s cubic-bezier(0.23,1,0.32,1) infinite; }
+  @keyframes ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    70% { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  .card-gold {
+    border-top: 2px solid var(--gold);
+    transition: transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms ease, border-color 220ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-gold:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(34,28,22,0.25); border-color: var(--gold-strong); }
+  }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--gold); color: var(--gold-ink);
+    padding: 0.75rem 1.25rem; z-index: 100; border-radius: 0 0 8px 0;
+  }
+  .skip-link:focus { left: 0; }
+
+  /* Opening hours */
+  .hours-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line-ondark); }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row.is-today { color: var(--gold-strong); }
+
+  /* Reservation form (light section) */
+  .field-label { display: block; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-onlight); margin-bottom: 0.5rem; }
+  .field-input {
+    width: 100%; background: var(--card-light); border: 1px solid var(--line-onlight-strong);
+    color: var(--ink-dark); border-radius: 0.6rem; padding: 0.85rem 1rem;
+    font-family: 'Work Sans', sans-serif; font-size: 0.95rem;
+    transition: border-color 160ms ease, background 160ms ease;
+  }
+  .field-input::placeholder { color: color-mix(in srgb, var(--muted-onlight) 75%, transparent); }
+  .field-input:focus { border-color: var(--gold); }
+  select.field-input { appearance: none; background-image: none; }
+
+  /* Testimonial placeholder (dark section) */
+  .testimonial-placeholder {
+    border: 1px dashed var(--line-ondark-strong);
+    background: repeating-linear-gradient(135deg, var(--dark-card) 0px, var(--dark-card) 10px, var(--dark-card-2) 10px, var(--dark-card-2) 20px);
+  }
+
+  #gallery-grid { column-count: 2; column-gap: 0.75rem; }
+  @media (min-width: 640px) { #gallery-grid { column-count: 3; column-gap: 1rem; } }
+  .gallery-item {
+    display: block; width: 100%; break-inside: avoid; margin-bottom: 0.75rem;
+    border-radius: 0.75rem; overflow: hidden; padding: 0; border: none; cursor: pointer;
+    background: var(--line-onlight);
+  }
+  @media (min-width: 640px) { .gallery-item { margin-bottom: 1rem; } }
+  .gallery-item img { display: block; width: 100%; height: auto; transition: transform 300ms cubic-bezier(0.23,1,0.32,1), filter 300ms ease; }
+  @media (hover: hover) and (pointer: fine) { .gallery-item:hover img { transform: scale(1.04); } }
+  .gallery-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  #lightbox { display: flex; opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
+  #lightbox.open { opacity: 1; pointer-events: auto; }
+  #lightbox.hidden { display: flex; }
+  .lightbox-media { opacity: 0; transform: scale(0.96); transition: opacity 200ms cubic-bezier(0.23,1,0.32,1), transform 200ms cubic-bezier(0.23,1,0.32,1); }
+  #lightbox.open .lightbox-media { opacity: 1; transform: scale(1); }
+  #lightbox-prev, #lightbox-next, #lightbox-close { transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background 160ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    #lightbox-prev:hover, #lightbox-next:hover, #lightbox-close:hover { background: rgba(255,255,255,0.18) !important; }
+  }
+
+  .ambience-photo { border-radius: 0.75rem; overflow: hidden; }
+  .collage-a { border-radius: 0.75rem; overflow: hidden; }
+  .collage-b { border-radius: 0.75rem; overflow: hidden; }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link font-body text-sm font-medium">Saltar al contenido</a>
+
+<!-- HEADER (always dark, matches template's fixed dark bar) -->
+<header id="site-header" class="header-bg fixed top-0 inset-x-0 z-50">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+      <a href="#top" class="flex items-center gap-2 group">
+        <img src="can-fenix-logo.png" alt="Can Fènix" class="w-6 h-6 sm:w-8 sm:h-8 object-contain">
+        <span class="font-display italic text-xl sm:text-2xl" style="color:var(--ink-light)">Can Fènix</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 font-body text-sm tracking-wide uppercase" style="color:var(--muted-ondark)">
+        <a href="#descobreix" class="hover:opacity-70 transition-opacity">Descobreix</a>
+        <a href="#horari" class="hover:opacity-70 transition-opacity">Horari</a>
+        <a href="#menus" class="hover:opacity-70 transition-opacity">Menús</a>
+        <a href="#menu" class="hover:opacity-70 transition-opacity">Carta</a>
+        <a href="#galeria" class="hover:opacity-70 transition-opacity">Galeria</a>
+        <a href="#contacte" class="hover:opacity-70 transition-opacity">Contacte</a>
+      </nav>
+
+      <a href="#reserva" class="btn hidden lg:inline-flex items-center gap-2 font-body text-sm font-semibold px-5 py-2.5 rounded-full" style="background:var(--gold); color:var(--gold-ink);">
+        Reservar taula
+      </a>
+
+      <button id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" class="lg:hidden p-2 -mr-2">
+        <i id="icon-open" data-lucide="menu" class="w-6 h-6" style="color:var(--ink-light)"></i>
+        <i id="icon-close" data-lucide="x" class="w-6 h-6 hidden" style="color:var(--ink-light)"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-panel" class="lg:hidden hidden border-t" style="border-color:var(--line-ondark); background: var(--dark-bg);">
+    <nav class="flex flex-col px-5 py-4 gap-1 font-body text-base" style="color:var(--ink-light)">
+      <a href="#descobreix" class="py-3 border-b" style="border-color:var(--line-ondark)">Descobreix</a>
+      <a href="#horari" class="py-3 border-b" style="border-color:var(--line-ondark)">Horari</a>
+      <a href="#menus" class="py-3 border-b" style="border-color:var(--line-ondark)">Menús</a>
+      <a href="#menu" class="py-3 border-b" style="border-color:var(--line-ondark)">Carta</a>
+      <a href="#galeria" class="py-3 border-b" style="border-color:var(--line-ondark)">Galeria</a>
+      <a href="#contacte" class="py-3 border-b" style="border-color:var(--line-ondark)">Contacte</a>
+      <a href="#reserva" class="mt-3 text-center font-semibold px-5 py-3 rounded-full" style="background:var(--gold); color:var(--gold-ink);">Reservar taula</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO (dark) -->
+  <section id="top" class="relative min-h-[100svh] flex items-end sm:items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <video
+        class="w-full h-full object-cover hero-img"
+        autoplay muted loop playsinline
+        poster="https://www.pexels.com/es-es/download/video/7818021/"
+        aria-hidden="true">
+        <source src="https://www.pexels.com/es-es/download/video/7818021/" type="video/mp4">
+      </video>
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(9,7,5,0.45) 0%, rgba(9,7,5,0.65) 55%, rgba(9,7,5,0.95) 100%);"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pb-14 sm:pb-24 pt-32 w-full">
+      <p class="reveal font-body text-xs sm:text-sm tracking-[0.25em] uppercase mb-4" style="color:var(--gold-strong);">
+        Restaurant &middot; Tapes &middot; Cuina Casolana
+      </p>
+      <h1 class="reveal font-display font-bold leading-[0.95] mb-5" style="color:#F8F2E4; font-size: clamp(2.75rem, 8vw, 6rem); letter-spacing:-0.01em;">
+        Cuina casolana
+      </h1>
+      <p class="reveal font-display text-lg sm:text-2xl mb-9 max-w-xl" style="color:#DCC7A0;">
+        &ldquo;Cocina que revive. Sabores que renacen.&rdquo;
+      </p>
+      <div class="reveal flex flex-wrap gap-3 sm:gap-4">
+        <a href="#reserva" class="btn inline-flex items-center justify-center font-body font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-full" style="background:var(--gold); color:var(--gold-ink);">
+          Reservar taula
+        </a>
+        <a href="#menu" class="btn inline-flex items-center justify-center font-body font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-full border" style="border-color:rgba(244,236,221,0.35); color:#F4ECDD;">
+          Veure la carta
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- DESCOBREIX (light) -->
+  <section id="descobreix" class="py-20 sm:py-28" style="background:var(--light-bg);">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div>
+          <p class="reveal reveal-left font-body text-xs tracking-[0.25em] uppercase mb-4" style="color:var(--gold);">Descobreix Can Fènix</p>
+          <h2 class="reveal reveal-blur-up font-display  mb-6" style="font-size: clamp(2rem, 4vw, 2.75rem); color:var(--ink-dark);">
+            Tradició i sabor amb ànima familiar
+          </h2>
+          <p class="reveal reveal-up font-body text-base sm:text-lg leading-relaxed mb-4" style="color:var(--muted-onlight);">
+            Aquí el menjar es fa com abans: amb temps, amb ànima i amb gust. Cada plat de Can Fènix neix de receptes de casa, producte de mercat i el mateix carinyo amb què es cuina per a la família.
+          </p>
+          <p class="reveal reveal-up font-body text-base sm:text-lg leading-relaxed mb-6" style="color:var(--muted-onlight);">
+            Vam obrir les nostres portes a les comarques de Girona el 2017 amb una idea senzilla: que ningú marxi de Can Fènix sense ganes de tornar. Amanides fresques, arrossos a foc lent, carn i peix a la planxa i postres casolans.
+          </p>
+          <a href="#horari" class="reveal reveal-up inline-flex items-center gap-2 font-body text-sm font-semibold uppercase tracking-wide" style="color:var(--gold);">
+            <i data-lucide="clock" class="w-4 h-4"></i> Consulta el nostre horari
+          </a>
+        </div>
+        <div class="grid grid-cols-6 grid-rows-2 gap-3 h-80 sm:h-96">
+          <div class="reveal reveal-scale-img collage-a col-span-3 row-span-2" style="box-shadow: 0 24px 48px -24px rgba(34,28,22,0.35);">
+            <img src="https://images.pexels.com/photos/31372370/pexels-photo-31372370.jpeg" alt="Elaboració casolana del Restaurant Fènix" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <div class="reveal reveal-scale-img collage-b col-span-3 row-span-2" style="box-shadow: 0 24px 48px -24px rgba(34,28,22,0.35); transition-delay: 180ms;">
+            <img src="https://www.gastronosfera.com/sites/default/files/body/2025/la-zorra.png" alt="Meló amb pernil de Can Fènix" class="w-full h-full object-cover" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- OPENING HOURS (dark band, imagen de fondo) -->
+<section id="horari" class="relative overflow-hidden" style="background:var(--dark-bg);">
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/4916133/pexels-photo-4916133.jpeg" alt="" class="w-full h-full object-cover" loading="lazy">
+    <div class="absolute inset-0" style="background: color-mix(in srgb, var(--dark-bg) 70%, transparent);"></div>
+  </div>
+  <div class="relative band-edge"></div>
+  <div class="relative py-16 sm:py-20">
+    <div class="reveal max-w-lg mx-auto px-5 sm:px-8 text-center">
+      <p class="font-body text-xs tracking-[0.25em] uppercase mb-4" style="color:var(--gold);">Horari</p>
+      <h2 class="font-display mb-7" style="font-size: clamp(2rem, 4vw, 2.75rem); color:var(--ink-light);">
+        Us esperem tots<br>els dies de la setmana
+      </h2>
+      <div class="font-body text-base mb-7 text-left max-w-xl " style="color:var(--ink-light);">
+        <div class="hours-row is-today"><span class="text-2xl font-semibold">Dimarts &ndash; Divendres</span><span class="font-mono text-normal" style="color:var(--gold-strong);">13:00&ndash;16:00 &middot; 20:00&ndash;23:00</span></div>
+        <div class="hours-row"><span class="text-2xl font-semibold">Dissabte</span><span class="font-mono text-sm" style="color:var(--muted-ondark);">13:00&ndash;16:30 &middot; 20:00&ndash;23:30</span></div>
+        <div class="hours-row"><span class="text-2xl font-semibold">Diumenge</span><span class="font-mono text-sm" style="color:var(--muted-ondark);">13:00&ndash;16:30</span></div>
+        <div class="hours-row"><span class="text-2xl font-semibold">Dilluns</span><span class="font-mono text-sm" style="color:var(--muted-ondark);">Tancat</span></div>
+      </div>
+      <p class="font-body text-xs uppercase tracking-[0.2em] mb-2" style="color:var(--muted-ondark);">Truca&apos;ns per reservar</p>
+      <a href="https://wa.me/34650127663" target="_blank" rel="noopener noreferrer" class="font-display text-xl sm:text-xl inline-flex items-center justify-center gap-4" style="color:var(--light-bg);">
+        <i class="si si-whatsapp" style="font-size:1.25rem;" aria-hidden="true"></i> +34 650 12 76 63
+      </a>
+    </div>
+  </div>
+  <div class="relative band-edge"></div>
+</section>
+
+  <!-- OUR AMBIENCE (light) -->
+  <section id="ambient" class="py-20 sm:py-28" style="background:var(--light-bg);">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class="reveal ambience-photo" style="box-shadow: 0 24px 48px -24px rgba(34,28,22,0.35);">
+          <img src="https://images.pexels.com/photos/27626762/pexels-photo-27626762.png" alt="Comedor de Can Fènix" class="w-full h-72 sm:h-96 object-cover" loading="lazy">
+        </div>
+        <div class="reveal">
+          <p class="font-body text-xs tracking-[0.25em] uppercase mb-4" style="color:var(--gold);">El nostre ambient</p>
+          <h2 class="font-display mb-6" style="font-size: clamp(2rem, 4vw, 2.75rem); color:var(--ink-dark);">
+            Un racó càlid per<br>compartir taula
+          </h2>
+          <p class="font-body text-base sm:text-lg leading-relaxed" style="color:var(--muted-onlight);">
+            Una sala senzilla i acollidora, pensada per allargar la sobretaula. La barra de sempre, la cuina a la vista i les taules a punt per compartir &mdash; tal com sempre s&apos;ha fet a Can Fènix.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENUS / WEEKLY DEALS (dark band, list format) -->
+  <section id="menus" class="relative overflow-hidden" style="background:var(--dark-bg);">
+    <div class="absolute inset-0">
+      <img src="https://images.pexels.com/photos/18032210/pexels-photo-18032210.jpeg" alt="" class="w-full h-full object-cover" loading="lazy">
+      <div class="absolute inset-0" style="background: color-mix(in srgb, var(--dark-bg) 70%, transparent);"></div>
+    </div>
+    <div class="relative band-edge"></div>
+    <div class="relative py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <p class="font-body text-xs tracking-[0.25em] uppercase mb-4" style="color:var(--gold);">Des de 2017</p>
+          <h2 class="font-display mb-6" style="font-size: clamp(2rem, 4.5vw, 3rem); color:var(--ink-light);">
+            &ldquo;L&apos;art de compartir, renascut al Fènix&rdquo;
+          </h2>
+          <p class="font-body text-base leading-relaxed" style="color:var(--muted-ondark);">
+            Cuina mediterrània sense presses, pensada per compartir &mdash; amb un menú per a cada ocasió, des del dinar de cada dia fins al dinar de grup que s&apos;allarga fins a la sobretaula.
+          </p>
+        </div>
+
+        <div class="reveal grid sm:grid-cols-2 gap-x-10">
+          <div>
+            <div class="menu-row on-dark py-3">
+              <span class="font-body font-semibold" style="color:var(--ink-light);">Menú diari</span><span class="leader"></span><span class="font-mono text-normal" style="color:var(--gold-strong);">15&euro;</span>
+            </div>
+            <div class="menu-row on-dark py-3">
+              <span class="font-body font-semibold" style="color:var(--ink-light);">Menú de cap de setmana</span><span class="leader"></span><span class="font-mono text-normal" style="color:var(--gold-strong);">19&euro;</span>
+            </div>
+            <div class="menu-row on-dark py-3">
+              <span class="font-body font-semibold" style="color:var(--ink-light);">Mig menú</span><span class="leader"></span><span class="font-mono text-normal" style="color:var(--gold-strong);">10,50&euro;</span>
+            </div>
+          </div>
+          <div>
+            <div class="menu-row on-dark py-3">
+              <span class="font-body font-semibold" style="color:var(--ink-light);">Plats combinats</span><span class="leader"></span><span class="font-mono text-normal" style="color:var(--gold-strong);">A partir de 8&euro;</span>
+            </div>
+            <div class="menu-row on-dark py-3">
+              <span class="font-body font-semibold" style="color:var(--ink-light);">Grups i celebracions</span><span class="leader"></span><span class="font-mono text-normal" style="color:var(--gold-strong);">Des de 25&euro;</span>
+            </div>
+            <div class="menu-row on-dark py-3">
+              <span class="font-body font-semibold" style="color:var(--ink-light);">Agències i excursions</span><span class="leader"></span><span class="font-mono text-normal" style="color:var(--gold-strong);">A mida</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="reveal text-center font-display italic mt-12" style="font-size: clamp(1.15rem, 2.5vw, 1.4rem); color:var(--ink-light);">
+          Perquè al Fènix, menjar bé no ha de ser car.
+        </p>
+      </div>
+    </div>
+    <div class="band-edge"></div>
+  </section>
+
+  <!-- OUR TEAM (light) -->
+<section id="equip" class="py-20 sm:py-28" style="background:var(--light-bg);">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="font-body text-xs tracking-[0.25em] uppercase mb-4" style="color:var(--gold);">El nostre equip</p>
+      <h2 class="font-display mb-6" style="font-size: clamp(2rem, 4.5vw, 3rem); color:var(--ink-dark);">
+        Les mans que cuinen<br>cada plat
+      </h2>
+      <p class="font-body text-sm sm:text-base leading-relaxed" style="color:var(--muted-onlight);">
+        Un equip petit i estable que treballa amb el mateix carinyo de sempre &mdash; sense pretensions, amb producte de mercat i receptes de casa.
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="reveal text-center">
+        <div class="mx-auto mb-4 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden" style="box-shadow: 0 12px 28px -16px rgba(34,28,22,0.35);">
+          <img src="http://lambert.kwst.net/site/images/team/thumbnails/3.jpg" alt="Cap de cuina de Can Fènix" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <h3 class="font-display italic text-lg mb-1" style="color:var(--ink-dark);">Cap de cuina</h3>
+        <p class="font-body text-sm" style="color:var(--muted-onlight);">Al capdavant dels fogons des dels inicis.</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="mx-auto mb-4 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden" style="box-shadow: 0 12px 28px -16px rgba(34,28,22,0.35);">
+          <img src="http://lambert.kwst.net/site/images/team/thumbnails/2.jpg" alt="Segon de cuina de Can Fènix" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <h3 class="font-display italic text-lg mb-1" style="color:var(--ink-dark);">Segon de cuina</h3>
+        <p class="font-body text-sm" style="color:var(--muted-onlight);">Cuida cada arròs i cada planxa al punt just.</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="mx-auto mb-4 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden" style="box-shadow: 0 12px 28px -16px rgba(34,28,22,0.35);">
+          <img src="http://lambert.kwst.net/site/images/team/thumbnails/4.jpg" alt="Amfitriona de sala de Can Fènix" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <h3 class="font-display italic text-lg mb-1" style="color:var(--ink-dark);">Amfitrión de sala</h3>
+        <p class="font-body text-sm" style="color:var(--muted-onlight);">La primera cara que veus a Can Fènix.</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="mx-auto mb-4 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden" style="box-shadow: 0 12px 28px -16px rgba(34,28,22,0.35);">
+          <img src="http://lambert.kwst.net/site/images/team/thumbnails/1.jpg" alt="Rebosteria de Can Fènix" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <h3 class="font-display italic text-lg mb-1" style="color:var(--ink-dark);">Rebosteria</h3>
+        <p class="font-body text-sm" style="color:var(--muted-onlight);">Postres casolans fets cada dia, sense presses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR MENU divider (dark, thin, imagen de fondo) -->
+<section class="relative overflow-hidden" style="background:var(--dark-bg); padding-top: 100px; padding-bottom: 100px;">
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/10480246/pexels-photo-10480246.jpeg" alt="" class="w-full h-full object-cover" loading="lazy">
+    <div class="absolute inset-0" style="background: color-mix(in srgb, var(--dark-bg) 70%, transparent);"></div>
+  </div>
+  <div class="relative band-edge"></div>
+  <div class="relative py-10 sm:py-14 text-center">
+    <p class="font-body text-xs tracking-[0.25em] uppercase mb-2" style="color:var(--gold);">La carta</p>
+    <h2 class="font-display" style="font-size: clamp(1.75rem, 4vw, 2.5rem); color:var(--ink-light);">Restaurant Fènix</h2>
+  </div>
+  <div class="relative band-edge"></div>
+</section>
+
+  <!-- MENU LIST (light) -->
+  <section id="menu" class="py-20 sm:py-28" style="background:var(--light-bg);">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8">
+      <div class="space-y-16 sm:space-y-20">
+
+        <div class="reveal">
+          <div class="flex items-center gap-4 mb-7">
+            <h3 class="font-display italic text-2xl sm:text-3xl whitespace-nowrap" style="color:var(--ink-dark);">Amanides i entrants</h3>
+            <span class="h-px flex-1" style="background:var(--line-onlight-strong);"></span>
+          </div>
+          <div class="space-y-6">
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Amanida Fènix</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">10,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Mescla fresca d&apos;enciams, alvocat, tomàquet confitat, nous i formatge de cabra, amb vinagreta de mel i mostassa.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Gambes a la planxa</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">9,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Sal gruixuda i el punt just de planxa per ressaltar tot el seu sabor.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Pop a la gallega</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">15,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Pop tendre sobre patata bullida, oli d&apos;oliva, pebre vermell de la Vera i sal en escates.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Zamburinyes a la planxa</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">9,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Servides amb un saborós picadillo; un mos tendre i ple de sabor de mar.</p></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="flex items-center gap-4 mb-7">
+            <h3 class="font-display italic text-2xl sm:text-3xl whitespace-nowrap" style="color:var(--ink-dark);">Arrossos i pastes</h3>
+            <span class="h-px flex-1" style="background:var(--line-onlight-strong);"></span>
+          </div>
+          <div class="space-y-6">
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Risotto de bolets</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">10,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Arròs cremós amb ceps i xampinyons, acabat amb parmesà i mantega.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Paella de marisc</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">13,50&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Arròs tradicional amb llagostins, musclos, calamars i peix &mdash; tot el sabor mediterrani.</p></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="flex items-center gap-4 mb-7">
+            <h3 class="font-display italic text-2xl sm:text-3xl whitespace-nowrap" style="color:var(--ink-dark);">Carn i peix</h3>
+            <span class="h-px flex-1" style="background:var(--line-onlight-strong);"></span>
+          </div>
+          <div class="space-y-6">
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Secret de porc</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">17,50&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">A la planxa, amb pebrots del padró i patates al forn.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Entrecot de vedella</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">15,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">A la brasa, amb verdures saltejades i chimichurri casolà.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Filet de vedella</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">16,50&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Clàssic i sucós, al punt del comensal, amb guarnició de temporada.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Magret d&apos;ànec</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">18,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Al punt rosat, amb salsa de fruits vermells i puré de patata.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Filet de salmó</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">15,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">A la planxa amb pell cruixent, toc de llimona i amanida fresca.</p></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="flex items-center gap-4 mb-7">
+            <h3 class="font-display italic text-2xl sm:text-3xl whitespace-nowrap" style="color:var(--ink-dark);">Postres</h3>
+            <span class="h-px flex-1" style="background:var(--line-onlight-strong);"></span>
+          </div>
+          <div class="space-y-6">
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Coulant de xocolata</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">5,50&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Pastís calent amb cor de xocolata negra fosa, amb gelat de vainilla.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Flam casolà</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">3,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Tradicional, cremós i amb caramel al punt just.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Bola de gelat</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">3,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Sabors del dia, fets amb ingredients naturals.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Crep de Nutella i plàtan</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">5,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Suau i cremosa, amb deliciosa Nutella i rodanxes de fruita.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Mel i mató</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">4,50&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Mató cremós amb nous i mel.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Català</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">6,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Cremós gelat de torró o vainilla amb un fons de licor aromàtic d&apos;herbes.</p></div>
+            <div><div class="menu-row"><span class="font-body font-semibold text-base sm:text-lg" style="color:var(--ink-dark);">Valencià</span><span class="leader"></span><span class="font-mono text-base sm:text-lg" style="color:var(--gold);">6,00&euro;</span></div><p class="font-body text-sm sm:text-base mt-1" style="color:var(--muted-onlight);">Gelat cremós de vainilla combinat amb suc de taronja natural.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATOS ESTRELLA (light) -->
+<!-- PLATOS ESTRELLA (light) -->
+<section id="destacados" class="pb-20 sm:pb-28" style="background:var(--light-bg);">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="reveal text-center mb-14">
+      <p class="font-body text-xs tracking-[0.25em] uppercase mb-4" style="color:var(--gold);">Plats estrella</p>
+      <h2 class="font-display" style="font-size: clamp(2.25rem, 5vw, 3.25rem); color:var(--ink-dark);">Els que no et pots perdre</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <div class="reveal group relative overflow-hidden rounded-xl aspect-[3/4]" style="background:var(--dark-bg);">
+        <img alt="Amanida Fènix" src="https://images.pexels.com/photos/36936951/pexels-photo-36936951.jpeg" loading="lazy"
+             class="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-40">
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(9,7,5,0.05) 0%, rgba(9,7,5,0.85) 100%);"></div>
+        <div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+          <div>
+            <p class="font-body text-[0.7rem] tracking-[0.2em] uppercase mb-2" style="color:var(--gold);">Especialitat</p>
+            <h3 class="font-display italic text-xl mb-1" style="color:var(--ink-light);">Amanida Fènix</h3>
+            <span class="font-mono text-sm" style="color:var(--gold-strong);">10,00&euro;</span>
+          </div>
+          <div class="translate-y-4 transform opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <p class="font-body text-sm leading-snug" style="color:var(--ink-light);">Alvocat, tomàquet confitat, nous i formatge de cabra amb vinagreta de mel i mostassa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal group relative overflow-hidden rounded-xl aspect-[3/4]" style="background:var(--dark-bg);">
+        <img alt="Pop a la gallega" src="https://images.pexels.com/photos/19725456/pexels-photo-19725456.jpeg" loading="lazy"
+             class="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-40">
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(9,7,5,0.05) 0%, rgba(9,7,5,0.85) 100%);"></div>
+        <div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+          <div>
+            <p class="font-body text-[0.7rem] tracking-[0.2em] uppercase mb-2" style="color:var(--gold);">Especialitat</p>
+            <h3 class="font-display italic text-xl mb-1" style="color:var(--ink-light);">Pop a la gallega</h3>
+            <span class="font-mono text-sm" style="color:var(--gold-strong);">15,00&euro;</span>
+          </div>
+          <div class="translate-y-4 transform opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <p class="font-body text-sm leading-snug" style="color:var(--ink-light);">Patata bullida, oli d&apos;oliva, pebre vermell de la Vera i sal en escates.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal group relative overflow-hidden rounded-xl aspect-[3/4]" style="background:var(--dark-bg);">
+        <img alt="Paella de marisc" src="https://images.pexels.com/photos/19524068/pexels-photo-19524068.jpeg" loading="lazy"
+             class="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-40">
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(9,7,5,0.05) 0%, rgba(9,7,5,0.85) 100%);"></div>
+        <div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+          <div>
+            <p class="font-body text-[0.7rem] tracking-[0.2em] uppercase mb-2" style="color:var(--gold);">Especialitat</p>
+            <h3 class="font-display italic text-xl mb-1" style="color:var(--ink-light);">Paella de marisc</h3>
+            <span class="font-mono text-sm" style="color:var(--gold-strong);">13,50&euro;</span>
+          </div>
+          <div class="translate-y-4 transform opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <p class="font-body text-sm leading-snug" style="color:var(--ink-light);">Llagostins, musclos, calamars i peix, amb tot el sabor mediterrani.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal group relative overflow-hidden rounded-xl aspect-[3/4]" style="background:var(--dark-bg);">
+        <img alt="Coulant de xocolata" src="https://images.pexels.com/photos/17146248/pexels-photo-17146248.jpeg" loading="lazy"
+             class="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-40">
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(9,7,5,0.05) 0%, rgba(9,7,5,0.85) 100%);"></div>
+        <div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+          <div>
+            <p class="font-body text-[0.7rem] tracking-[0.2em] uppercase mb-2" style="color:var(--gold);">Especialitat</p>
+            <h3 class="font-display italic text-xl mb-1" style="color:var(--ink-light);">Coulant de xocolata</h3>
+            <span class="font-mono text-sm" style="color:var(--gold-strong);">5,50&euro;</span>
+          </div>
+          <div class="translate-y-4 transform opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <p class="font-body text-sm leading-snug" style="color:var(--ink-light);">Cor de xocolata negra fosa amb gelat de vainilla.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OUR GALLERY divider (dark, thin, imagen de fondo) -->
+<section class="relative overflow-hidden" style="background:var(--dark-bg); padding-top: 100px; padding-bottom: 100px;">
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/5864594/pexels-photo-5864594.jpeg" alt="" class="w-full h-full object-cover" loading="lazy">
+    <div class="absolute inset-0" style="background: color-mix(in srgb, var(--dark-bg) 70%, transparent);"></div>
+  </div>
+  <div class="relative band-edge"></div>
+  <div class="relative py-10 sm:py-14 text-center">
+    <p class="font-body text-xs tracking-[0.25em] uppercase mb-2" style="color:var(--gold);">Galeria</p>
+    <h2 class="font-display" style="font-size: clamp(1.75rem, 4vw, 2.5rem); color:var(--ink-light);">La cuina, en imatges</h2>
+  </div>
+  <div class="relative band-edge"></div>
+</section>
+
+  <!-- GALLERY GRID (light) -->
+  <section id="galeria" class="py-16 sm:py-24" style="background:var(--light-bg);">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div id="gallery-grid" class="reveal">
+        <!-- items injected by JS from GALLERY_ITEMS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-8" style="background:rgba(6,5,3,0.95);">
+    <button id="lightbox-close" aria-label="Tancar" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full flex items-center justify-center btn" style="background:rgba(255,255,255,0.1);">
+      <i data-lucide="x" class="w-6 h-6" style="color:#F4ECDD;"></i>
+    </button>
+    <button id="lightbox-prev" aria-label="Anterior" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center btn" style="background:rgba(255,255,255,0.1);">
+      <i data-lucide="chevron-left" class="w-6 h-6" style="color:#F4ECDD;"></i>
+    </button>
+    <button id="lightbox-next" aria-label="Següent" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center btn" style="background:rgba(255,255,255,0.1);">
+      <i data-lucide="chevron-right" class="w-6 h-6" style="color:#F4ECDD;"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-w-full max-h-full rounded-lg lightbox-media">
+  </div>
+
+<!-- RESERVA (imagen de fondo, secciones fusionadas) -->
+<section id="reserva" class="relative py-16 sm:py-24 overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/17001771/pexels-photo-17001771.jpeg" alt="" class="w-full h-full object-cover" loading="lazy">
+    <div class="absolute inset-0" style="background: color-mix(in srgb, var(--dark-bg) 62%, transparent);"></div>
+  </div>
+  <div class="relative max-w-2xl mx-auto px-5 sm:px-8">
+    <div class="reveal text-center mb-10">
+      <p class="font-body text-xs tracking-[0.25em] uppercase mb-2" style="color:var(--gold);">Reserva online</p>
+      <h2 class="font-display mb-5" style="font-size: clamp(1.75rem, 4vw, 2.5rem); color:var(--ink-light);">Fes la teva reserva</h2>
+      <p class="font-body text-sm sm:text-base" style="color:var(--muted-ondark);">
+        Omple les dades i t&apos;obrirem WhatsApp amb el missatge ja preparat &mdash; nosaltres confirmem la taula directament allà.
+      </p>
+    </div>
+    <form id="reservation-form" class="reveal grid sm:grid-cols-2 gap-5 p-6 sm:p-8 rounded-2xl" style="background:var(--card-light); border:1px solid var(--line-onlight);">
+      <div class="sm:col-span-1"><label class="field-label" for="res-name">Nom</label><input class="field-input" type="text" id="res-name" name="name" placeholder="El teu nom" required></div>
+      <div class="sm:col-span-1"><label class="field-label" for="res-phone">Telèfon</label><input class="field-input" type="tel" id="res-phone" name="phone" placeholder="Per si cal confirmar" required></div>
+      <div class="sm:col-span-1"><label class="field-label" for="res-date">Data</label><input class="field-input" type="date" id="res-date" name="date" required></div>
+      <div class="sm:col-span-1"><label class="field-label" for="res-time">Hora</label><input class="field-input" type="time" id="res-time" name="time" required></div>
+      <div class="sm:col-span-2">
+        <label class="field-label" for="res-guests">Nombre de comensals</label>
+        <select class="field-input" id="res-guests" name="guests" required>
+          <option value="" disabled selected>Selecciona&hellip;</option>
+          <option>1 persona</option><option>2 persones</option><option>3 persones</option>
+          <option>4 persones</option><option>5 persones</option><option>6 persones</option>
+          <option>Més de 6 persones (grup)</option>
+        </select>
+      </div>
+      <div class="sm:col-span-2"><label class="field-label" for="res-notes">Comentaris (opcional)</label><textarea class="field-input" id="res-notes" name="notes" rows="3" placeholder="Al·lèrgies, celebracions, preferències&hellip;"></textarea></div>
+      <div class="sm:col-span-2">
+        <button type="submit" class="btn w-full inline-flex items-center justify-center gap-2 font-body font-semibold text-base px-8 py-4 rounded-full" style="background:var(--gold); color:var(--gold-ink);">
+          <i data-lucide="send" class="w-4 h-4"></i> Enviar reserva per WhatsApp
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTE (dark, secciones fusionadas) -->
+<section id="contacte" class="py-16 sm:py-24" style="background:var(--dark-bg);">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="reveal text-center mb-12">
+      <p class="font-body text-xs tracking-[0.25em] uppercase mb-2" style="color:var(--gold);">Contacte</p>
+      <h2 class="font-display" style="font-size: clamp(1.75rem, 4vw, 2.5rem); color:var(--ink-light);">Parlem?</h2>
+    </div>
+    <div class="reveal grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x text-center" style="border-color:var(--line-ondark);">
+      <div class="py-6 sm:py-0 sm:px-6" style="border-color:var(--line-ondark);">
+        <i class="si si-whatsapp block mx-auto mb-3" style="font-size:1.5rem; color:var(--gold);" aria-hidden="true"></i>
+        <p class="font-body text-xs tracking-[0.15em] uppercase mb-2" style="color:var(--muted-ondark);">WhatsApp</p>
+        <a href="https://wa.me/34650127663" target="_blank" rel="noopener noreferrer" class="font-body font-semibold" style="color:var(--ink-light);">+34 650 12 76 63</a>
+      </div>
+      <div class="py-6 sm:py-0 sm:px-6" style="border-color:var(--line-ondark);">
+        <i data-lucide="map-pin" class="block mx-auto mb-3 w-6 h-6" style="color:var(--gold);"></i>
+        <p class="font-body text-xs tracking-[0.15em] uppercase mb-2" style="color:var(--muted-ondark);">Zona</p>
+        <p class="font-body font-semibold" style="color:var(--ink-light);">Comarques de Girona</p>
+      </div>
+      <div class="py-6 sm:py-0 sm:px-6" style="border-color:var(--line-ondark);">
+        <i data-lucide="clock" class="block mx-auto mb-3 w-6 h-6" style="color:var(--gold);"></i>
+        <p class="font-body text-xs tracking-[0.15em] uppercase mb-2" style="color:var(--muted-ondark);">Horari</p>
+        <a href="#horari" class="font-body font-semibold" style="color:var(--ink-light);">Veure horari</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER (dark) -->
+<footer class="py-14" style="background:var(--dark-bg); border-top:1px solid var(--line-ondark);">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col items-center gap-2 mb-12">
+      <img src="can-fenix-logo.png" alt="Can Fènix" class="w-9 h-9 object-contain">
+      <span class="font-display italic text-3xl sm:text-4xl" style="color:var(--ink-light);">Can Fènix</span>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-10 mb-10">
+      <div>
+        <p class="font-body text-sm leading-relaxed" style="color:var(--muted-ondark);">Cuina casolana i tapes amb ànima familiar a les comarques de Girona des de 2017.</p>
+      </div>
+      <div>
+        <p class="font-body text-xs tracking-[0.2em] uppercase mb-4" style="color:var(--gold);">Enllaços ràpids</p>
+        <nav class="flex flex-col gap-2 font-body text-sm" style="color:var(--muted-ondark);">
+          <a href="#descobreix" class="hover:opacity-70 transition-opacity">Descobreix</a>
+          <a href="#menu" class="hover:opacity-70 transition-opacity">Carta</a>
+          <a href="#galeria" class="hover:opacity-70 transition-opacity">Galeria</a>
+          <a href="#reserva" class="hover:opacity-70 transition-opacity">Reserva online</a>
+        </nav>
+      </div>
+      <div>
+        <p class="font-body text-xs tracking-[0.2em] uppercase mb-4" style="color:var(--gold);">Contacte</p>
+        <a href="https://wa.me/34650127663" target="_blank" rel="noopener noreferrer" class="btn inline-flex items-center gap-2 font-body font-semibold text-sm px-5 py-2.5 rounded-full" style="background:var(--gold); color:var(--gold-ink);">
+          <i class="si si-whatsapp" style="font-size:1rem;" aria-hidden="true"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+    <p class="font-body text-sm text-center pt-8" style="color:var(--muted-ondark); border-top:1px solid var(--line-ondark);">&copy; 2026 Fènix Bar Restaurant. Tots els drets reservats.</p>
+  </div>
+</footer>
+<!-- RESERVAR FLOATING BUTTON (ovalado) -->
+<a href="#reserva" aria-label="Reservar mesa"
+   class="btn fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-body font-semibold text-sm"
+   style="background:var(--gold); color:var(--gold-ink); box-shadow: 0 10px 30px -8px rgba(0,0,0,0.4);">
+  <i data-lucide="calendar" class="w-4 h-4"></i>
+  Reservar taula
+</a>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobilePanel = document.getElementById('mobile-panel');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = !mobilePanel.classList.contains('hidden');
+    mobilePanel.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden');
+    iconClose.classList.toggle('hidden');
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobilePanel.classList.add('hidden');
+    iconOpen.classList.remove('hidden');
+    iconClose.classList.add('hidden');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const header = document.getElementById('site-header');
+  const onScroll = () => { header.classList.toggle('scrolled', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const reservationForm = document.getElementById('reservation-form');
+  reservationForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(reservationForm);
+    const name = data.get('name') || '';
+    const phone = data.get('phone') || '';
+    const date = data.get('date') || '';
+    const time = data.get('time') || '';
+    const guests = data.get('guests') || '';
+    const notes = data.get('notes') || '';
+
+    let message = `Hola! Voldria reservar taula a Can Fènix.\n`;
+    message += `Nom: ${name}\n`;
+    message += `Telèfon: ${phone}\n`;
+    message += `Data: ${date}\n`;
+    message += `Hora: ${time}\n`;
+    message += `Comensals: ${guests}\n`;
+    if (notes) message += `Comentaris: ${notes}\n`;
+
+    const url = `https://wa.me/34650127663?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+
+const GALLERY_ITEMS = [
+  { thumb: 'https://images.pexels.com/photos/10402479/pexels-photo-10402479.jpeg', full: 'https://images.pexels.com/photos/361184/pexels-photo-361184.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Plat de carn a la graella' },
+  { thumb: 'https://images.pexels.com/photos/6542790/pexels-photo-6542790.jpeg?auto=compress&cs=tinysrgb&w=700', full: 'https://images.pexels.com/photos/6542790/pexels-photo-6542790.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Entrecot servit a taula' },
+  { thumb: 'https://images.pexels.com/photos/19524049/pexels-photo-19524049.jpeg?auto=compress&cs=tinysrgb&w=700', full: 'https://images.pexels.com/photos/19524049/pexels-photo-19524049.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Paella de marisc' },
+  { thumb: 'https://images.pexels.com/photos/16743489/pexels-photo-16743489.jpeg?auto=compress&cs=tinysrgb&w=700', full: 'https://images.pexels.com/photos/16743489/pexels-photo-16743489.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Arròs de marisc en paella' },
+  { thumb: 'https://images.pexels.com/photos/34686219/pexels-photo-34686219.jpeg?auto=compress&cs=tinysrgb&w=700', full: 'https://images.pexels.com/photos/34686219/pexels-photo-34686219.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Interior d\'un restaurant amb ambient càlid' },
+  { thumb: 'https://images.pexels.com/photos/776538/pexels-photo-776538.jpeg?auto=compress&cs=tinysrgb&w=700', full: 'https://images.pexels.com/photos/776538/pexels-photo-776538.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Comedor d\'un restaurant' },
+  { thumb: 'https://images.pexels.com/photos/33622708/pexels-photo-33622708.jpeg', full: 'https://images.pexels.com/photos/29617469/pexels-photo-29617469.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Peix i gambes a la planxa' },
+  { thumb: 'https://images.pexels.com/photos/33622708/pexels-photo-33622708.jpeg', full: 'https://images.pexels.com/photos/3649208/pexels-photo-3649208.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Gambes cuinades amb marisc' },
+  { thumb: 'https://images.pexels.com/photos/18732594/pexels-photo-18732594.jpeg?auto=compress&cs=tinysrgb&w=700', full: 'https://images.pexels.com/photos/18732594/pexels-photo-18732594.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Pastís de xocolata amb fruita' },
+  { thumb: 'https://images.pexels.com/photos/8969237/pexels-photo-8969237.jpeg', full: 'https://images.pexels.com/photos/264731/pexels-photo-264731.jpeg?auto=compress&cs=tinysrgb&w=1600', alt: 'Postre de xocolata casolà' }
+];
+
+  const galleryGrid = document.getElementById('gallery-grid');
+  GALLERY_ITEMS.forEach((item, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gallery-item';
+    btn.setAttribute('aria-label', 'Ampliar imatge: ' + item.alt);
+    const img = document.createElement('img');
+    img.src = item.thumb;
+    img.alt = item.alt;
+    img.loading = 'lazy';
+    btn.appendChild(img);
+    btn.addEventListener('click', () => openLightbox(i));
+    galleryGrid.appendChild(btn);
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  let lbIndex = 0;
+
+  function updateLightboxImage() {
+    const item = GALLERY_ITEMS[lbIndex];
+    lightboxImg.src = item.full;
+    lightboxImg.alt = item.alt;
+  }
+  function openLightbox(index) {
+    lbIndex = index;
+    updateLightboxImage();
+    lightbox.classList.remove('hidden');
+    requestAnimationFrame(() => lightbox.classList.add('open'));
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200;
+    setTimeout(() => lightbox.classList.add('hidden'), delay);
+  }
+  function showNext() { lbIndex = (lbIndex + 1) % GALLERY_ITEMS.length; updateLightboxImage(); }
+  function showPrev() { lbIndex = (lbIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length; updateLightboxImage(); }
+
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-next').addEventListener('click', showNext);
+  document.getElementById('lightbox-prev').addEventListener('click', showPrev);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') showNext();
+    if (e.key === 'ArrowLeft') showPrev();
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const groups = new Map();
+    revealEls.forEach(el => {
+      const parent = el.parentElement;
+      if (!groups.has(parent)) groups.set(parent, []);
+      groups.get(parent).push(el);
+    });
+    groups.forEach(list => {
+      list.forEach((el, i) => { el.style.transitionDelay = Math.min(i * 60, 240) + 'ms'; });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    revealEls.forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>
